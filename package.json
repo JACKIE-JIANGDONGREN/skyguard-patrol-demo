@@ -1,0 +1,32 @@
+{
+  "name": "skyguard-console",
+  "private": true,
+  "version": "1.0.0",
+  "description": "SkyGuard 无人机低空巡检与智能管理平台 · 前端演示项目（Vue3 + TS + Vite + WebSocket + GIS + 3D + AI）",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "build:gh": "vue-tsc --noEmit && vite build --base=/skyguard-patrol-demo/ && node -e \"import('node:fs').then(fs=>{fs.copyFileSync('dist/index.html','dist/404.html');fs.writeFileSync('dist/.nojekyll','')})\"",
+    "preview": "vite preview",
+    "deploy:gh": "node scripts/deploy-gh-pages.mjs",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "echarts": "^6.1.0",
+    "pinia": "^3.0.4",
+    "three": "^0.188.0",
+    "vue": "^3.5.48",
+    "vue-router": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/three": "^0.188.0",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.6",
+    "vue-tsc": "^3.4.5",
+    "ws": "^8.23.4"
+  }
+}
